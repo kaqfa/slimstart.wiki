@@ -12,7 +12,7 @@ Langkah paling mudah untuk menggunakan slimstart ini adalah:
 
 Hasilnya browser akan menampilkan halaman 404 (page not found) sebagaimana di bawah ini:
 
-![404 page not found](https://github.com/kaqfa/slimstart/blob/master/tutorial/images/slim_404.png)
+![404 page not found](https://raw.githubusercontent.com/kaqfa/slimstart/master/tutorial/images/page_404.png)
 
 Halaman 404 (page not found) muncul karena kita belum membuat fungsi untuk menampilkan halaman tampilan awal. Ini merupakan salah satu perbedaan slim dengan PHP native, *by default* slim memastikan aplikasi aman dari eksplorasi hacker dengan membuat default halaman 404 ketika fungsi yang diperlukan tidak tersedia, sebaliknya PHP native akan menampilkan directory index by default jika kita tidak melakukan konfigurasi.
 
