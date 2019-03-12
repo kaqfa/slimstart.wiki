@@ -1,3 +1,5 @@
+## Dasar Aplikasi
+
 ### Most Simple Slim Hello World
 
 ```php
@@ -7,7 +9,7 @@ require './vendor/autoload.php';
 $app = new \Slim\App();
 
 $app->get('/', function ($request, $response, $args) {
-    return $response->getBody()->write("<H1>Selamat datang di pemrograman web dengan Slim</H1>");
+    return $response->getBody()->write("<h1>Selamat datang, Slim</1>");
 });
 $app->run();
 ```
@@ -31,6 +33,10 @@ $app = new \Slim\App($c); // inisialisasi aplikasi slim
 // ...
 ```
 
+## Routing
+
+Berbagai contoh koding untuk routing
+
 ### Most Simple Route
 
 Contoh routing minimalis
@@ -42,7 +48,7 @@ $app->get("", function ($request, $response, $args) {
     return $response->getBody()->write("");
 });
 
-// dengan PSR Request & Response
+// dengan mendefinisikan Request & Response yang digunakan
 use \Psr\Http\Message\ServerRequestInterface as Request;
 use \Psr\Http\Message\ResponseInterface as Response;
 
@@ -95,6 +101,8 @@ $app->map(['GET', 'POST'], '/data', function ($request, $response, $args) {
 
 ### Argumen pada Route
 
+Berbagai cara untuk menambahkan argumen / parameter pada URL
+
 ```php
 <?php
 $app->get('/hello/{name}', function ($request, $response, $args) {
@@ -122,3 +130,83 @@ $app->get('/data/{id:[0-9]+}', function ($request, $response, $args) {
     // menentukan pola id dengan regular expression
 });
 ```
+
+### Route Naming
+
+Untuk memudahkan ketika perlu menambahkan URL Route tertentu pada suatu bagian aplikasi
+
+```php
+<?php
+$app->get('/hello/{name}', function ($request, $response, $args) {
+    echo "Hello, " . $args['name'];
+})->setName('hello');
+```
+
+## Arguments and Params Handling
+
+### Arguments handling
+
+Mendapatkan nilai yang dituliskan pada argumen URL dengan menggunakan parameter fungsi `$args` dan nama argumennya sebagaimana contoh di bawah ini
+
+```php
+<?php
+$app->get('/hello/{name}', function ($request, $response, $args) {
+    echo "Hello, " . $args['name'];
+})->setName('hello');
+```
+
+Khusus untuk unlimited argument kita harus memisahkannya dulu dengan fungsi `explode()` kemudian mengaksesnya berdasarkan urutan argumen
+
+```php
+<?php
+$app->get('/data[/{params:.*}]', function ($request, $response, $args) {
+    $params = explode('/', $args['params']);
+
+    // contoh request http://localhost/slimstart/data/fahri/3.9/01234567
+    echo $params[1]; // akan mencetak 3.9
+});
+```
+
+### URL Query Parameters
+
+Parameter dengan query URL yang biasanya dapat diakses dengan variabel global `$_GET[]`
+
+```php
+<?php
+$app->get('/params', function ($request, $response) {
+    // get single parameter value
+    $param = $request->getParam('key', 'default value if not found');
+
+    // get all parameter values
+    $params = $request->getQueryParams();
+    var_dump($params);
+});
+```
+
+### Post variable handling
+
+```php
+<?php
+$app->get('/form-handling', function ($request, $response) {
+    // get single post data
+    $data = $request->getParam('key', 'default value if not found');
+    var_dump($data);
+
+    // get all post values
+    $posts = $request->getParsedBody();
+    var_dump($posts);
+});
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
