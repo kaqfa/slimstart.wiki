@@ -1,4 +1,4 @@
-Hasil akhir dari tutorial ini bisa dilihat pada branch mvc_crud[https://github.com/kaqfa/slimstart/tree/mvc_crud]
+Hasil akhir dari tutorial ini bisa dilihat pada branch [mvc_crud](https://github.com/kaqfa/slimstart/tree/mvc_crud)
 
 Buat menu tambahan pada SBAdmin dengan menambahkan kode berikut pada file template `_nav.php`
 
